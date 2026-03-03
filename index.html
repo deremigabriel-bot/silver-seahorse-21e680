@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adebayo Aderemi Gabriel — Filmmaker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #080808;
+      --deep: #0e0e0e;
+      --charcoal: #1a1a1a;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --white: #f0ece4;
+      --muted: #7a7570;
+      --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: var(--grain);
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 60px;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+        linear-gradient(160deg, #0e0e0e 0%, #080808 100%);
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0; right: 200px;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2), transparent);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 10vw, 140px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-title .gold { color: var(--gold); }
+
+    .hero-subtitle {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-101%);
+      transition: transform 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn-primary:hover { color: var(--black); }
+    .btn-primary:hover::before { transform: translateX(0); }
+
+    .scroll-hint {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--muted);
+    }
+
+    /* SHOWREEL */
+    #showreel {
+      padding: 120px 60px;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 56px;
+      color: var(--white);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .reel-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .reel-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .reel-border {
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 100%; height: 100%;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none;
+    }
+
+    /* PORTFOLIO */
+    #portfolio {
+      padding: 120px 60px;
+      background: var(--deep);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      aspect-ratio: 16/10;
+      background: var(--charcoal);
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .portfolio-item-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a1a, #0e0e0e);
+      transition: transform 0.6s ease;
+    }
+
+    .portfolio-item:hover .portfolio-item-bg {
+      transform: scale(1.05);
+    }
+
+    .portfolio-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .portfolio-item:hover .portfolio-item-overlay { opacity: 1; }
+
+    .portfolio-item-num {
+      position: absolute;
+      top: 20px; left: 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+    }
+
+    .portfolio-item-category {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .portfolio-item-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    /* SERVICES */
+    #services {
+      padding: 120px 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      margin-top: 56px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .service-item {
+      padding: 48px;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .service-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.5s ease;
+    }
+
+    .service-item:hover { background: rgba(201,168,76,0.03); }
+    .service-item:hover::before { width: 100%; }
+
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(201,168,76,0.1);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 120px 60px;
+      background: var(--deep);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-frame-inner {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(135deg, #1c1a16 0%, #0e0e0e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-frame-monogram {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: rgba(201,168,76,0.08);
+      letter-spacing: -0.05em;
+      user-select: none;
+    }
+
+    .about-frame-border {
+      position: absolute;
+      top: 20px; left: 20px;
+      right: -20px; bottom: -20px;
+      border: 1px solid rgba(201,168,76,0.2);
+      z-index: -1;
+    }
+
+    .about-content .section-label { margin-bottom: 16px; }
+
+    .about-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .about-text strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contact::before {
+      content: 'CONTACT';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20vw;
+      color: rgba(255,255,255,0.015);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 100px);
+      color: var(--white);
+      line-height: 0.9;
+      margin-bottom: 56px;
+    }
+
+    .contact-title span { color: var(--gold); }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-link:hover { transform: translateY(-4px); }
+
+    .contact-link-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-link-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 24px 32px; }
+      #hero, #showreel, #portfolio, #services, #contact { padding-left: 32px; padding-right: 32px; }
+      #about { grid-template-columns: 1fr; padding: 80px 32px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">A<span>.</span>A<span>.</span>G</a>
+    <ul class="nav-links">
+      <li><a href="#showreel">Showreel</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <p class="hero-eyebrow">Lagos · Nigeria · The World</p>
+    <h1 class="hero-title">
+      Adebayo<br>
+      Aderemi<br>
+      <span class="gold">Gabriel</span>
+    </h1>
+    <p class="hero-subtitle">Documentary filmmaker. Storyteller. Witness to the lives others overlook.</p>
+    <div class="hero-cta">
+      <a href="#showreel" class="btn-primary">Watch Showreel</a>
+      <span class="scroll-hint">Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- SHOWREEL -->
+  <section id="showreel">
+    <p class="section-label reveal">01 — Showreel</p>
+    <h2 class="section-title reveal">The work speaks <em>for itself</em></h2>
+    <div style="position: relative;" class="reveal">
+      <div class="reel-border"></div>
+      <div class="reel-container">
+        <iframe
+          src="https://vimeo.com/user123392859"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          title="Adebayo Aderemi Gabriel — Showreel">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <p class="section-label reveal">02 — Portfolio</p>
+    <h2 class="section-title reveal">Selected <em>works</em></h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #1e1a12, #0e0e0e);"></div>
+        <div class="portfolio-item-num">01</div>
+        <div class="portfolio-item-overlay">
+          <p class="portfolio-item-category">Documentary</p>
+          <p class="portfolio-item-title">Dreams From Isale Eko</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal">
+        <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #121a1e, #0e0e0e);"></div>
+        <div class="portfolio-item-num">02</div>
+        <div class="portfolio-item-overlay">
+          <p class="portfolio-item-category">Short Film</p>
+          <p class="portfolio-item-title">Your Film Title Here</p>
+        </div>
+      </div>
+      <div class="portfolio-item reveal">
+        <div class="portfolio-item-bg" style="background: linear-gradient(135deg, #1a121e, #0e0e0e);"></div>
+        <div class="portfolio-item-num">03</div>
+        <div class="portfolio-item-overlay">
+          <p class="portfolio-item-category">Commercial</p>
+          <p class="portfolio-item-title">Your Film Title Here</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label reveal">03 — Services</p>
+    <h2 class="section-title reveal">What I <em>offer</em></h2>
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Documentary Filmmaking</h3>
+        <p class="service-desc">From development to delivery — compelling documentary films that center the humanity of real stories. Specializing in community narratives, social impact, and untold voices.</p>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Directing</h3>
+        <p class="service-desc">Visually driven direction for short films, branded content, and narrative projects. A distinct cinematic eye shaped by Lagos and beyond.</p>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Production</h3>
+        <p class="service-desc">End-to-end production management — from pre-production planning and location scouting to crew coordination and post-production oversight.</p>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Brand Storytelling</h3>
+        <p class="service-desc">Helping organisations and foundations tell their stories with authenticity and impact. Video content that moves people to act, believe, and give.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <span class="about-frame-monogram">AAG</span>
+        </div>
+      </div>
+      <div class="about-frame-border"></div>
+    </div>
+    <div class="about-content">
+      <p class="section-label reveal">04 — About</p>
+      <h2 class="section-title reveal">A filmmaker<br><em>rooted in truth</em></h2>
+      <p class="about-text reveal">
+        <strong>Adebayo Aderemi Gabriel</strong> is a Lagos-based filmmaker and director whose work is defined by an unflinching commitment to authentic storytelling.
+      </p>
+      <p class="about-text reveal">
+        From the forgotten corners of <strong>Isale Eko</strong> to the aspirations of young Nigerians reaching for more, his films find the extraordinary within the ordinary — and insist the world pays attention.
+      </p>
+      <p class="about-text reveal">
+        He produces and directs documentary and narrative work that bridges community, faith, and the resilience of the human spirit.
+      </p>
+      <div class="about-stats reveal">
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Filming</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">1</div>
+          <div class="stat-label">Perspective</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="contact-intro reveal">Ready to tell a story?</p>
+    <h2 class="contact-title reveal">Let's <span>Work</span><br>Together</h2>
+    <div class="contact-links reveal">
+      <a href="mailto:hello@adebayogabriel.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">hello@adebayogabriel.com</span>
+      </a>
+      <a href="https://vimeo.com/user123392859" target="_blank" class="contact-link">
+        <span class="contact-link-label">Vimeo</span>
+        <span class="contact-link-value">vimeo.com/user123392859</span>
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Instagram</span>
+        <span class="contact-link-value">@adebayogabriel</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-name">Adebayo Aderemi Gabriel</span>
+    <span class="footer-copy">© 2026 — All Rights Reserved</span>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+        ring.style.borderColor = 'rgba(201,168,76,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.borderColor = 'rgba(201,168,76,0.5)';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
